@@ -2,23 +2,23 @@ type DirectiveValue = ReadonlyArray<string> | string | boolean;
 
 interface PolicyBuilderOptions {
   directives: Readonly<
-    | Record<string, DirectiveValue>
-    | Map<string, DirectiveValue>
+    Record<string, DirectiveValue> | Map<string, DirectiveValue>
   >;
 }
 
-export default function buildContentSecurityPolicy(
-  { directives }: Readonly<PolicyBuilderOptions>,
-): string {
+export default function buildContentSecurityPolicy({
+  directives,
+}: Readonly<PolicyBuilderOptions>): string {
   const result: string[] = [];
 
-  const entries: Iterable<[string, DirectiveValue]> = directives instanceof Map
-    ? directives.entries()
-    : Object.entries(directives);
+  const entries: Iterable<[string, DirectiveValue]> =
+    directives instanceof Map
+      ? directives.entries()
+      : Object.entries(directives);
   const namesSeen = new Set<string>();
 
   for (const [rawName, rawValue] of entries) {
-    const name = rawName.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+    const name = rawName.replace(/([a-z])([A-Z])/gu, "$1-$2").toLowerCase();
 
     if (namesSeen.has(name)) {
       throw new Error(`${rawName} is specified more than once`);

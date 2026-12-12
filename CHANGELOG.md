@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Removed
+
+- **Breaking:** Drop support for old Node versions. Node 22+ is now required
+
 ## 2.3.0 - 2025-03-28
 
 ### Added

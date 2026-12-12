@@ -1,0 +1,61 @@
+{
+  "name": "content-security-policy-builder",
+  "version": "2.3.0",
+  "description": "Build Content Security Policy directives.",
+  "keywords": [
+    "builder",
+    "content",
+    "csp",
+    "policy",
+    "security"
+  ],
+  "homepage": "https://github.com/helmetjs/content-security-policy-builder",
+  "bugs": {
+    "url": "https://github.com/helmetjs/content-security-policy-builder/issues",
+    "email": "me@evanhahn.com"
+  },
+  "license": "MIT",
+  "author": "Evan Hahn <me@evanhahn.com> (https://evanhahn.com)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/helmetjs/content-security-policy-builder.git"
+  },
+  "files": [
+    "dist/mod.*",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "main": "./dist/mod.cjs",
+  "module": "./dist/mod.mjs",
+  "types": "./dist/mod.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/mod.mjs",
+      "require": "./dist/mod.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "format": "oxfmt .",
+    "prepack": "npm run build",
+    "test:node": "node --test",
+    "test:oxfmt": "oxfmt --check .",
+    "test:oxlint": "oxlint .",
+    "test:typescript": "tsc --noEmit",
+    "test": "run-p --aggregate-output test:*"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
+    "@types/node": "^24.19.5",
+    "npm-run-all2": "^9.1.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "tsdown": "^0.23.10",
+    "tsrs": "^7.1.0-rc.3",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

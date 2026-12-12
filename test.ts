@@ -1,27 +1,29 @@
-import { assertEquals, assertThrows } from "jsr:@std/assert";
+import assert from "node:assert/strict";
+import test from "node:test";
+
 import builder from "./mod.ts";
 
-const test = (
+const testDirectives = (
   message: string,
   directives: Readonly<Record<string, string[] | string | boolean>>,
   expected: ReadonlyArray<string>,
 ) => {
-  Deno.test(`${message} (as object)`, () => {
+  test(`${message} (as object)`, () => {
     const result = builder({ directives });
     const normalized = result.split("; ").sort();
-    assertEquals(normalized, expected, message);
+    assert.deepEqual(normalized, expected, message);
   });
 
-  Deno.test(`${message} (as Map)`, () => {
+  test(`${message} (as Map)`, () => {
     const result = builder({ directives: new Map(Object.entries(directives)) });
     const normalized = result.split("; ").sort();
-    assertEquals(normalized, expected, message);
+    assert.deepEqual(normalized, expected, message);
   });
 };
 
-test("no directives", {}, [""]);
+testDirectives("no directives", {}, [""]);
 
-test(
+testDirectives(
   "directives with camelCased keys",
   {
     whatThe: "heck",
@@ -31,7 +33,7 @@ test(
   ["default-src 'self'", "playtime-is-over star fox", "what-the heck"],
 );
 
-test(
+testDirectives(
   "directives with dash-separated keys",
   {
     "do-a": "barrel roll",
@@ -45,7 +47,7 @@ test(
   ],
 );
 
-test(
+testDirectives(
   "directives with a mix of key types",
   {
     "hey-einstein": "i'm on your side",
@@ -55,7 +57,7 @@ test(
   ["default-src 'self'", "falco lombardi", "hey-einstein i'm on your side"],
 );
 
-test(
+testDirectives(
   "directives with weird keys",
   {
     "lots--of----dashes": "wow",
@@ -65,7 +67,7 @@ test(
   ["allcaps YELLING", "inot-alwayscaps-nope ok", "lots--of----dashes wow"],
 );
 
-test(
+testDirectives(
   "directives with empty values",
   {
     these: "",
@@ -76,7 +78,7 @@ test(
   ["are", "empty", "these", "values"],
 );
 
-test(
+testDirectives(
   "does not include directives if the value is false",
   {
     included: "yes",
@@ -85,7 +87,7 @@ test(
   ["included yes"],
 );
 
-test(
+testDirectives(
   "allows directives with names on Object.prototype",
   {
     constructor: "foo",
@@ -94,8 +96,8 @@ test(
   ["constructor foo", "has-own-property bar"],
 );
 
-Deno.test("throws when passed two keys of different types but the same names", () => {
-  assertThrows(() => {
+test("throws when passed two keys of different types but the same names", () => {
+  assert.throws(() => {
     builder({
       directives: { defaultSrc: "'self'", "default-src": "falco.biz" },
     });
